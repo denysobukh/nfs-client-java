@@ -126,9 +126,12 @@ public class NetMgr {
   }
 
   /**
-   * Getter method for Factory access.
+   * Returns the shared event loop used by client connections and promises.
    *
-   * @return The factory.
+   * <p>This manager owns its lifecycle. Callers must not shut down the returned group; use {@link
+   * #shutdown()} when the application is finished with the client.
+   *
+   * @return the shared event loop group
    */
   public EventLoopGroup getFactory() {
     return _factory;

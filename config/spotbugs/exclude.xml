@@ -248,6 +248,13 @@
     <Bug pattern="BC_UNCONFIRMED_CAST" />
     <Method name="checkResponse" />
   </Match>
+  <!-- NetMgr owns this shared live event loop. Connection uses its identity for Bootstrap and promises; copying or hiding it would change the existing public resource-access contract. -->
+  <Match>
+    <Class name="com.emc.ecs.nfsclient.network.NetMgr" />
+    <Bug pattern="EI_EXPOSE_REP" />
+    <Method name="getFactory" />
+    <Field name="_factory" />
+  </Match>
   <!-- These are shared client/file collaborators, not owned value objects. Identity and live shared state are required for I/O, parent navigation, and symbolic-link resolution. -->
   <Match>
     <Class name="com.emc.ecs.nfsclient.nfs.io.NfsFileBase" />

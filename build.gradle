@@ -19,9 +19,9 @@ plugins {
     id 'jacoco'
     id 'distribution'
     id 'signing'
-    id 'com.diffplug.spotless' version '8.11.0'
+    id 'com.diffplug.spotless' version '8.12.0'
     id 'net.ltgt.errorprone' version '5.2.0'
-    id 'com.github.spotbugs' version '6.5.13'
+    id 'com.github.spotbugs' version '6.5.15'
     id 'org.cyclonedx.bom' version '3.6.1'
     id 'com.vanniktech.maven.publish' version '0.37.0'
 }
@@ -52,9 +52,9 @@ repositories {
 }
 
 dependencies {
-    implementation "io.netty:netty-transport:4.2.16.Final"
-    implementation "io.netty:netty-codec-base:4.2.16.Final"
-    implementation "org.apache.commons:commons-lang3:3.18.0"
+    implementation "io.netty:netty-transport:4.2.21.Final"
+    implementation "io.netty:netty-codec-base:4.2.21.Final"
+    implementation "org.apache.commons:commons-lang3:3.22.0"
     implementation "org.slf4j:slf4j-api:1.7.36"
 
     testImplementation "junit:junit:4.13.2"
@@ -84,7 +84,7 @@ allprojects {
         apply plugin: 'com.github.spotbugs'
 
         jacoco {
-            toolVersion = '0.8.15'
+            toolVersion = '0.8.16'
         }
         tasks.named('test') {
             finalizedBy tasks.named('jacocoTestReport')
@@ -117,7 +117,7 @@ allprojects {
         }
 
         dependencies {
-            errorprone 'com.google.errorprone:error_prone_core:2.52.0'
+            errorprone 'com.google.errorprone:error_prone_core:2.53.0'
         }
 
         java {
