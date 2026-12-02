@@ -18,7 +18,7 @@ visit [nfs-client.dev](https://nfs-client.dev/).**
 
 Maintained fork of the EMC NFS client with security fixes.
 
-Version **1.1.3** uses **Netty 4.2.16.Final** and requires **Java 17 or newer**
+Version **1.2.0** uses **Netty 4.2.21.Final** and requires **Java 17 or newer**
 at runtime.
 
 Description
@@ -39,19 +39,23 @@ NFS3-specific versions, are in the package com.emc.ecs.nfsclient.nfs.io.
 Installation
 ---
 
-Maven coordinates for this fork (once published to Maven Central):
+Maven coordinates for this fork:
 
     <dependency>
         <groupId>io.github.denysobukh</groupId>
         <artifactId>nfs-client</artifactId>
-        <version>1.1.3</version>
+        <version>1.2.0</version>
     </dependency>
 
 You can also use it as a Gradle dependency:
 
-    implementation 'io.github.denysobukh:nfs-client:1.1.3'
+    implementation 'io.github.denysobukh:nfs-client:1.2.0'
 
-**Version 1.1.3 requires Java 17 or newer. Java 21 is a supported runtime choice.**
+**Version 1.2.0 requires Java 17 or newer. Java 21 is a supported runtime choice.**
+
+Version 1.2.0 uses SLF4J 2.0. Applications upgrading from earlier versions must
+also use an SLF4J 2.0-compatible logging provider. See [Logging.md](Logging.md)
+for migration and configuration details.
 
 Docs
 ---
@@ -275,7 +279,20 @@ after upstream version 1.1.0. Earlier upstream changes are outside this history.
 Thanks to the original EMC/Dell maintainers and contributors for the NFS client
 on which this fork is based.
 
-### 1.1.3 — Unreleased
+### 1.2.0 — 2026-12-02
+
+- Upgrade Shadow to 9.6.1 and CycloneDX to 3.6.1, replacing vulnerable build-time
+  Jackson, Log4j, and Plexus Utils dependencies with patched versions.
+- Update Netty to 4.2.21.Final, Commons Lang to 3.22.0, Gradle to 9.9.3,
+  Spotless to 8.12.0, the SpotBugs plugin to 6.5.15, Error Prone to 2.53.0,
+  and JaCoCo to 0.8.16; refresh CI actions and Trivy.
+- Upgrade SLF4J API and the test/demo Simple provider to 2.0.20. Applications
+  must use an SLF4J 2.0-compatible provider; SLF4J 1.7 bindings are ignored.
+  The client still leaves backend selection and configuration to applications.
+- Check Gradle and GitHub Actions dependencies weekly with Dependabot.
+- Verify the updated client and logging provider on Java 17 and Java 21, the
+  Java 25 build and static analysis, and all 12 Docker NFS demo operations.
+  Combined line coverage is 83.99%, above the 80% minimum.
 
 - Fix EXCLUSIVE CREATE encoding to send the RFC 1813 fixed eight-byte verifier
   without a length prefix; reject verifiers of other lengths and keep retry
