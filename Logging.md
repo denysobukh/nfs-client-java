@@ -1,6 +1,6 @@
 # Logging and diagnostics
 
-The client uses SLF4J. Applications supply the logging backend and configuration;
+The client uses SLF4J 2.0.20. Applications supply the logging backend and configuration;
 the library does not install a backend or change the application's log levels.
 
 * INFO reports mount attempts and privileged source-port fallback.
@@ -24,6 +24,22 @@ credential bodies are not intentionally logged.
 
 The command-line reading and load-test tools keep usage/results on stdout and
 write failures, operation context, and stack traces to stderr.
+
+## Upgrading from SLF4J 1.7
+
+Version 1.2.0 requires an SLF4J 2.0-compatible provider. Update the application's
+logging backend along with the client: for example, use `slf4j-simple:2.0.20`,
+a compatible Logback provider, or Log4j's `log4j-slf4j2-impl` adapter.
+Keep the SLF4J API and provider on the same major/minor version and include only
+one provider. The tests and demo use `slf4j-simple:2.0.20`; the published client
+and tool dependencies leave backend selection to the application.
+
+SLF4J 2 discovers providers through `ServiceLoader` and ignores SLF4J 1.7 static
+bindings. Keeping an old binding can therefore leave logging disabled with a
+startup warning. Existing logger calls and the Simple logger configuration
+properties shown above continue to work.
+
+See the [SLF4J migration FAQ](https://www.slf4j.org/faq.html#changesInVersion200).
 
 ## Mount failures
 

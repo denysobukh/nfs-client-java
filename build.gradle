@@ -55,11 +55,11 @@ dependencies {
     implementation "io.netty:netty-transport:4.2.21.Final"
     implementation "io.netty:netty-codec-base:4.2.21.Final"
     implementation "org.apache.commons:commons-lang3:3.22.0"
-    implementation "org.slf4j:slf4j-api:1.7.36"
+    implementation "org.slf4j:slf4j-api:2.0.20"
 
     testImplementation "junit:junit:4.13.2"
 
-    testRuntimeOnly "org.slf4j:slf4j-simple:1.7.36"
+    testRuntimeOnly "org.slf4j:slf4j-simple:2.0.20"
 }
 
 allprojects {
@@ -154,7 +154,7 @@ configurations {
     demoRuntimeOnly.extendsFrom runtimeOnly
 }
 dependencies {
-    demoRuntimeOnly 'org.slf4j:slf4j-simple:1.7.36'
+    demoRuntimeOnly 'org.slf4j:slf4j-simple:2.0.20'
 }
 tasks.register('nfsDemo', JavaExec) {
     description = 'Run basic NFS operations against the Docker demo server.'
